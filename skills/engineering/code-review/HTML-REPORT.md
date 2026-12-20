@@ -74,29 +74,27 @@ Give every finding a stable id, numbered within its axis:
 - Correctness: `COR-1`, `COR-2`, ...
 - Tests: `TST-1`, `TST-2`, ...
 
-Use the same ids in the chat markdown report. Put the id on the finding's collapsed header, and set the `<details>` `id` to that label so `#SEC-1` jumps to it.
+Use the same ids in the chat markdown report. Put the id on the finding title, and set the card `id` to that label so `#SEC-1` jumps to it.
 
 ## Collapsible headers
 
-Each axis with findings is a `<details>` whose summary is the axis name and finding count. Each finding is a nested `<details>` whose summary is the label, severity, and title, for example `SEC-1 · Blocker · Token written to the log`.
-
-Findings start collapsed so the labels can be scanned. Give every finding `<details>` the same `name="finding"` so opening one closes the others. Axis sections may stay open together.
+Each axis with findings is a `<details>` whose summary is the axis name and finding count. Axis sections start open and may stay open together. Findings stay visible cards under the open axis.
 
 ```html
 <details open class="space-y-4">
   <summary class="cursor-pointer text-lg font-serif">Security (2)</summary>
-  <details name="finding" id="SEC-1" class="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
-    <summary class="cursor-pointer font-medium">SEC-1 · Blocker · Token written to the log</summary>
+  <article id="SEC-1" class="rounded-lg border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+    <h3 class="font-medium">SEC-1 · Blocker · Token written to the log</h3>
     ...
-  </details>
+  </article>
 </details>
 ```
 
 ## Finding card
 
-Each finding is one nested `<details>`:
+Each finding is one `<article>`:
 
-- **Summary**: label, severity, and short title.
+- **Title**: label, severity, and short title.
 - **Badge row**: severity (`Blocker` = red, `Should fix` = amber, `Nit` = slate) and the axis name.
 - **Files**: monospaced list, `font-mono text-sm`.
 - **Citation**: the standards rule, spec line, smell, pattern, or test anti-pattern.
