@@ -5,7 +5,13 @@
 // After `git merge upstream/main`, take upstream on managed files if they
 // conflict, then run this. See FORK.md.
 
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -265,7 +271,12 @@ for (const rel of managed) {
     throw new Error(`No overlay implementation for managed file ${rel}`);
   }
   const abs = join(repo, rel);
-  const current = readFileSync(abs, "utf8");
+  let current = "";
+  if (existsSync(abs)) {
+    current = readFileSync(abs, "utf8");
+  } else if (!copiedFrom) {
+    throw new Error(`Managed file missing: ${rel}`);
+  }
   const desired = overlay(current);
   if (current === desired) {
     continue;

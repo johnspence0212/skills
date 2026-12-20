@@ -27,7 +27,10 @@
   "copiedFiles": {
     ".agents/install-block.md": "install-block.md",
     "skills/productivity/grilling/SKILL.md": "skills/grilling.md",
-    "skills/engineering/research/SKILL.md": "skills/research.md"
+    "skills/engineering/research/SKILL.md": "skills/research.md",
+    "skills/engineering/code-review/SKILL.md": "skills/code-review.md",
+    "skills/engineering/code-review/HTML-REPORT.md": "skills/code-review-html-report.md",
+    "skills/engineering/code-review/agents/openai.yaml": "skills/code-review-openai.yaml"
   },
   "textReplacements": [
     {
@@ -39,7 +42,6 @@
         "skills/engineering/to-tickets/SKILL.md",
         "skills/engineering/triage/SKILL.md",
         "skills/engineering/wayfinder/SKILL.md",
-        "skills/engineering/code-review/SKILL.md",
         "skills/engineering/implement-spec/SKILL.md"
       ]
     },
@@ -86,12 +88,14 @@
     ".agents/install-block.md",
     "skills/productivity/grilling/SKILL.md",
     "skills/engineering/research/SKILL.md",
+    "skills/engineering/code-review/SKILL.md",
+    "skills/engineering/code-review/HTML-REPORT.md",
+    "skills/engineering/code-review/agents/openai.yaml",
     "skills/engineering/ask-matt/SKILL.md",
     "skills/engineering/to-spec/SKILL.md",
     "skills/engineering/to-tickets/SKILL.md",
     "skills/engineering/triage/SKILL.md",
     "skills/engineering/wayfinder/SKILL.md",
-    "skills/engineering/code-review/SKILL.md",
     "skills/engineering/implement-spec/SKILL.md",
     "skills/engineering/domain-modeling/SKILL.md",
     "skills/engineering/improve-codebase-architecture/SKILL.md"

@@ -36,6 +36,12 @@ Upstream grilling asks in plain chat with ❓ / ➡️ icons and refuses harness
 
 This is a listed overlay, not an in-place edit of an unmanaged skill.
 
+## Exception: code-review
+
+Upstream `code-review` is a two-axis markdown review (Standards and Spec) and leaves bug hunting to the harness. This fork uses the skill as the PR-review gate. `fork/skills/code-review.md` is copied onto `skills/engineering/code-review/SKILL.md`, with `HTML-REPORT.md` and `agents/openai.yaml` copied beside it. The copy keeps the pin, spec hunt, standards hunt, parallel sub-agents, citations, and separate axes, then adds Simplicity, Security, Correctness, and Tests. Axes with findings get an HTML report; a clean axis stays markdown only. `/implement` stays stock and picks up the overlay because it calls `code-review` by name. After an upstream `code-review` change, port process-rule diffs into `fork/skills/code-review.md`. Do not patch `ask-matt`; `/ask-me` describes the overlay.
+
+This is a listed overlay, not an in-place edit of an unmanaged skill.
+
 ## Exception: Nonlinear artifacts stay off git
 
 Upstream `research` always writes a Markdown file. Upstream `wayfinder` captures research on a throwaway `research/<name>` branch. Upstream `domain-modeling` creates `GLOSSARY.md` and ADRs lazily. This fork's default consumer tracker is Nonlinear, and those artifacts belong on the issue as comments, not in git.
@@ -53,7 +59,7 @@ Do not patch `ask-matt` for this. `/ask-me` states the Nonlinear default.
 
 ## Invariants
 
-- Do not rename or edit upstream skills to add fork behaviour, except overlay copies and text replacements listed in `fork/config.json`.
+- Do not rename or edit upstream skills to add fork behaviour, except overlay copies and text replacements listed in `fork/config.json`. Overlay copies today: `grilling`, `research`, `code-review`.
 - New daily-driver skills this fork owns go in `skills/personal/`, and `/ask-me` must mention them.
 - Overlay-managed files are listed once, in `fork/config.json`. Adding a new managed file is a deliberate expansion of the conflict surface.
 - After every overlay change, `node scripts/apply-fork-overlay.mjs --check` is clean.

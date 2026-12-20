@@ -46,6 +46,7 @@ Exits 1 when a managed file does not match what the overlay would write. CI runs
 | Different install wording | Edit `fork/install-block.md` and `fork/readme-install.md`, then run the overlay. |
 | Change how grilling asks questions | Edit [`fork/skills/grilling.md`](./fork/skills/grilling.md), then run the overlay. Do not edit `skills/productivity/grilling/SKILL.md` by hand. |
 | Change where research findings go | Edit [`fork/skills/research.md`](./fork/skills/research.md) and the Nonlinear **Artifacts** section in `skills/personal/setup-john-skills/issue-tracker-nonlinear.md`, then run the overlay. Do not edit `skills/engineering/research/SKILL.md` by hand. |
+| Change how code review runs | Edit [`fork/skills/code-review.md`](./fork/skills/code-review.md) and [`fork/skills/code-review-html-report.md`](./fork/skills/code-review-html-report.md), then run the overlay. Do not edit `skills/engineering/code-review/` by hand. |
 | Drop or change an upstream skill | Do not delete it. Leave it stock so the next merge does not resurrect a fight. If you really do not want it in the plugin, that is a future overlay feature; today the plugin still ships the full upstream promoted set plus personal. |
 
 Consumer setup is **`/setup-john-skills`**. That personal skill follows the upstream `setup-matt-pocock-skills` procedure (and needs that folder installed for its templates). Do not rename the upstream folder. The overlay rewrites `/setup-matt-pocock-skills` pointers in a listed set of engineering SKILL.md files so `/to-spec`, `/to-tickets`, and friends tell the user to run `/setup-john-skills`.
@@ -70,6 +71,9 @@ These are the only upstream paths the overlay rewrites. They **will** conflict o
 - `.agents/install-block.md`
 - `skills/productivity/grilling/SKILL.md` (copied from `fork/skills/grilling.md`)
 - `skills/engineering/research/SKILL.md` (copied from `fork/skills/research.md`)
+- `skills/engineering/code-review/SKILL.md` (copied from `fork/skills/code-review.md`)
+- `skills/engineering/code-review/HTML-REPORT.md` (copied from `fork/skills/code-review-html-report.md`)
+- `skills/engineering/code-review/agents/openai.yaml` (copied from `fork/skills/code-review-openai.yaml`)
 - the engineering `SKILL.md` files listed in `fork/config.json` `managedFiles` that only get text replacements (`/setup-john-skills` pointers, wayfinder research-artifact destination, domain-modeling / triage / improve-codebase-architecture glossary writes)
 
 Everything else should merge as if this were not a fork.
@@ -78,6 +82,8 @@ Everything else should merge as if this were not a fork.
 
 `research` is overlay-copied because upstream always writes a Markdown file, and this fork's Nonlinear consumers put findings on the issue instead. After a sync, skim `git show upstream/main:skills/engineering/research/SKILL.md` and port any new research rules into `fork/skills/research.md`, keeping the "read the tracker Artifacts section" destination. The copy stays tracker-generic: GitHub / local-markdown consumers with no Artifacts section still get a file.
 
+`code-review` is overlay-copied because this fork uses it as the PR-review gate. The copy keeps upstream's pin, spec hunt, standards hunt, parallel sub-agents, citations, and separate axes, then adds Simplicity, Security, Correctness, and Tests. Axes with findings also get an HTML report in the OS temp directory. A clean axis stays markdown only. `/implement` is unchanged: it still calls `code-review` and commits the fixes. After a sync, skim `git show upstream/main:skills/engineering/code-review/SKILL.md` and port any new process rules into `fork/skills/code-review.md`. Keep `/setup-john-skills` in the copy; this file is no longer on the text-replacement list.
+
 ## Why not rewrite the skills in place
 
-Every local edit to an upstream `SKILL.md` becomes a conflict the next time Matt changes that skill. The overlay exists so the files installers care about can wear your name, while the procedures you actually want updates for stay identical to upstream. The deliberate overlay copies are `grilling` (Cursor's question UI) and `research` (tracker Artifacts destination). Both are owned in `fork/` and re-copied on every sync.
+Every local edit to an upstream `SKILL.md` becomes a conflict the next time Matt changes that skill. The overlay exists so the files installers care about can wear your name, while the procedures you actually want updates for stay identical to upstream. The deliberate overlay copies are `grilling` (Cursor's question UI), `research` (tracker Artifacts destination), and `code-review` (six-axis review with an HTML report for findings). All three are owned in `fork/` and re-copied on every sync.
