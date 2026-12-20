@@ -33,7 +33,7 @@ fi
 
 overlay_commit() {
   node scripts/apply-fork-overlay.mjs
-  git add -- "${MANAGED[@]}"
+  git add -- "${MANAGED[@]}" .changeset
   if git diff --cached --quiet; then
     echo "Overlay produced no changes."
     return 0

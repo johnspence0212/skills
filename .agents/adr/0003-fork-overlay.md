@@ -6,7 +6,7 @@ This repo is a tracked fork of `mattpocock/skills`. The goal is to wear a local 
 
 Almost every interesting improvement in this catalog is an edit to a `SKILL.md`, a docs page, `ask-matt`, or the README. A fork that rewrites those in place will fight every upstream pull. Renaming `setup-matt-pocock-skills` or `ask-matt` is the same class of mistake: the next upstream commit to that path is a rename-plus-edit conflict.
 
-Installers nevertheless have to read a handful of identity files (`package.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, the README install story). Those cannot stay Matt's if this GitHub repo is the thing you install.
+Installers nevertheless have to read a handful of identity files (`package.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, the README install story). Those cannot stay Matt's if this GitHub repo is the thing you install. The release workflow has the same constraint: `changeset version` looks up the package name in each changeset, so those files have to name this fork's package after the overlay renames `package.json`.
 
 ## Decision
 
@@ -15,7 +15,7 @@ Keep a **declarative overlay** in `fork/`:
 - `fork/config.json` is the identity (names, URLs, extra npm scripts).
 - Snippets next to it own the README banner, the install section, the AGENTS.md fork addendum, and the install-block copy.
 - `skills/personal/` is the only bucket this fork adds. Upstream will never have it, so it never conflicts. `scripts/link-skills.sh` already picks it up (it skips only `deprecated/` and `misc/`).
-- `scripts/apply-fork-overlay.mjs` paints identity onto the managed files. It is idempotent. `--check` is what CI runs.
+- `scripts/apply-fork-overlay.mjs` paints identity onto the managed files, including changeset package names, the lockfile package name, the changelog heading, and the changeset changelog repo. It is idempotent. `--check` is what CI runs.
 - `scripts/sync-upstream.sh` merges `upstream/main`, and on conflict **takes upstream** on managed files, then re-runs the overlay.
 
 `ask-matt` is not patched. Personal routing lives in `/ask-me`. User-invoked skills cannot call each other; `/ask-me` tells the human to type `/ask-matt` for the upstream map.

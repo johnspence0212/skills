@@ -76,6 +76,9 @@
   ],
   "managedFiles": [
     "package.json",
+    "package-lock.json",
+    ".changeset/config.json",
+    "CHANGELOG.md",
     ".claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
     "README.md",

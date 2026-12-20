@@ -147,6 +147,55 @@ function overlayReadme(source) {
   return next.endsWith("\n") ? next : `${next}\n`;
 }
 
+function overlayPackageLock(source) {
+  const lock = JSON.parse(source);
+  lock.name = cfg.packageName;
+  if (lock.packages?.[""]) {
+    lock.packages[""].name = cfg.packageName;
+  }
+  return jsonWithNewline(lock);
+}
+
+function overlayChangesetConfig(source) {
+  const config = JSON.parse(source);
+  if (Array.isArray(config.changelog) && config.changelog[1]) {
+    config.changelog[1] = {
+      ...config.changelog[1],
+      repo: cfg.githubRepo,
+    };
+  }
+  return jsonWithNewline(config);
+}
+
+function overlayChangelog(source) {
+  const upstreamHeading = `# ${cfg.upstream.pluginName}`;
+  const forkHeading = `# ${cfg.packageName}`;
+  if (source.startsWith(forkHeading)) {
+    return source.endsWith("\n") ? source : `${source}\n`;
+  }
+  if (source.startsWith(upstreamHeading)) {
+    const next = `${forkHeading}${source.slice(upstreamHeading.length)}`;
+    return next.endsWith("\n") ? next : `${next}\n`;
+  }
+  throw new Error(
+    `CHANGELOG.md does not start with ${upstreamHeading} or ${forkHeading}`,
+  );
+}
+
+function overlayChangesetFile(source) {
+  const from = `"${cfg.upstream.pluginName}":`;
+  const to = `"${cfg.packageName}":`;
+  return source.replaceAll(from, to);
+}
+
+function changesetMarkdownFiles() {
+  const dir = join(repo, ".changeset");
+  return readdirSync(dir)
+    .filter((name) => name.endsWith(".md") && name !== "README.md")
+    .sort()
+    .map((name) => `.changeset/${name}`);
+}
+
 function overlayAgentsMd(source) {
   const inner = readSnippet("claude-section.md")
     .replace("<!-- FORK-SECTION-BEGIN -->", "")
@@ -189,6 +238,9 @@ function isReplacementFile(rel) {
 
 const overlays = {
   "package.json": overlayPackageJson,
+  "package-lock.json": overlayPackageLock,
+  ".changeset/config.json": overlayChangesetConfig,
+  "CHANGELOG.md": overlayChangelog,
   ".claude-plugin/plugin.json": overlayPluginJson,
   ".claude-plugin/marketplace.json": overlayMarketplaceJson,
   "README.md": overlayReadme,
@@ -196,7 +248,8 @@ const overlays = {
 };
 
 let stale = 0;
-for (const rel of cfg.managedFiles) {
+const managed = [...cfg.managedFiles, ...changesetMarkdownFiles()];
+for (const rel of managed) {
   const copiedFrom = cfg.copiedFiles?.[rel];
   let overlay;
   if (copiedFrom) {
@@ -205,6 +258,8 @@ for (const rel of cfg.managedFiles) {
     overlay = overlays[rel];
   } else if (isReplacementFile(rel)) {
     overlay = (source) => overlayTextReplacements(source, rel);
+  } else if (rel.startsWith(".changeset/") && rel.endsWith(".md")) {
+    overlay = overlayChangesetFile;
   }
   if (!overlay) {
     throw new Error(`No overlay implementation for managed file ${rel}`);

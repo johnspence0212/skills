@@ -1,6 +1,6 @@
 # This fork
 
-[johnspence0212/skills](https://github.com/johnspence0212/skills) tracks [mattpocock/skills](https://github.com/mattpocock/skills). The point is to make the catalog yours **without** editing Matt's skill files, so `git merge upstream/main` stays a fast-forward-plus-overlay, not a rewrite.
+[johnspence0212/skills](https://github.com/johnspence0212/skills) tracks [mattpocock/skills](https://github.com/mattpocock/skills). The point is to make the catalog yours **without** editing Matt's skill files, so `git merge upstream/main` stays a merge-plus-overlay, not a rewrite.
 
 ## The rule
 
@@ -25,7 +25,7 @@ That script:
 2. Fetches and merges `upstream/main`
 3. On conflict, takes **upstream** for overlay-managed files listed in `fork/config.json`
 4. Runs `node scripts/apply-fork-overlay.mjs`
-5. Commits the overlay if it changed anything
+5. Commits the overlay if it changed anything, including rewritten `.changeset/*.md` package names
 
 If something **outside** that list conflicts, the script stops and leaves those files for you. That is the signal you edited an upstream file you should not have, or upstream and this fork both added the same new path.
 
@@ -59,6 +59,10 @@ When Nonlinear is the tracker, **operational notes stay off git**. Research find
 These are the only upstream paths the overlay rewrites. They **will** conflict on some merges. That is expected, and the sync script's job:
 
 - `package.json`
+- `package-lock.json` (package name only)
+- `.changeset/config.json` (changelog repo only)
+- `CHANGELOG.md` (package heading only)
+- every `.changeset/*.md` except `README.md` (package name in the frontmatter, so `changeset version` matches `package.json`)
 - `.claude-plugin/plugin.json`
 - `.claude-plugin/marketplace.json`
 - `README.md`
