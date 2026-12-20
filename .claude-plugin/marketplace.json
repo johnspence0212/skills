@@ -9,7 +9,7 @@
     {
       "name": "johnspence-skills",
       "source": "./",
-      "version": "1.3.2",
+      "version": "1.4.0",
       "description": "John Spence's fork of Matt Pocock's agent skills: grilling, spec/ticket flows, TDD, code review, plus fork-only skills in skills/personal/.",
       "category": "engineering",
       "keywords": [
