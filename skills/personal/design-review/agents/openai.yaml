@@ -1,0 +1,5 @@
+interface:
+  display_name: "Design Review"
+  short_description: "Critique the look of the page in view"
+policy:
+  allow_implicit_invocation: false

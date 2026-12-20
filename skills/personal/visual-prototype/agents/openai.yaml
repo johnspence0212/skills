@@ -1,0 +1,5 @@
+interface:
+  display_name: "Visual Prototype"
+  short_description: "Show look-and-feel variants of the current page"
+policy:
+  allow_implicit_invocation: false

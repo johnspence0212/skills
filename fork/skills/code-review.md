@@ -113,7 +113,7 @@ Test baseline:
 
 ### 5. Aggregate
 
-Present the reports under `## Standards`, `## Spec`, `## Simplicity`, `## Security`, `## Correctness`, and `## Tests`, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the axes are deliberately separate (see _Why six axes_).
+Present the reports under `## Standards`, `## Spec`, `## Simplicity`, `## Security`, `## Correctness`, and `## Tests`, verbatim or lightly cleaned. Label each finding as [HTML-REPORT.md](HTML-REPORT.md) describes, and use those ids in this chat report. Do **not** merge or rerank findings, because the axes are deliberately separate (see _Why six axes_).
 
 A **clean axis** is one with no findings. Write `No findings.` under that heading. A clean axis stays in this markdown report only.
 

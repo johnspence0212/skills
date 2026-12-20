@@ -12,6 +12,8 @@ Router for **this fork's** skills in `skills/personal/`. It does not replace `/a
 
 - **`/ask-me`**: this router.
 - **`/setup-john-skills`**: run once per consumer repo. Defaults the issue tracker to Nonlinear (Cursor MCP `nonlinear`). If another skill says to run `/setup-matt-pocock-skills`, that means this. When Nonlinear is the tracker, research findings and similar notes are comments on the Nonlinear issue, not files or `research/` branches in git. Glossary and ADR files are not created unless you ask.
+- **`/design-review`**: critique the look of the page in view. Surveys the app's visual system, judges palette, stylization, patterns, and alternatives, and writes an HTML report. Must see the running UI. To try chosen looks, type `/visual-prototype`.
+- **`/visual-prototype`**: throwaway look-and-feel variants of the current page (palette, type, spacing, density, component styling). Keeps structure and behaviour. For layout or interaction questions, type `/prototype`.
 
 ## Overlay copies
 

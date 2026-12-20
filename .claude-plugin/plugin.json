@@ -47,6 +47,8 @@
     "./skills/productivity/wait-what",
     "./skills/productivity/writing-for-agents",
     "./skills/personal/ask-me",
-    "./skills/personal/setup-john-skills"
+    "./skills/personal/design-review",
+    "./skills/personal/setup-john-skills",
+    "./skills/personal/visual-prototype"
   ]
 }

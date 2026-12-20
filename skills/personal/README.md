@@ -7,4 +7,6 @@ They ship in **this fork's** Claude plugin (the overlay appends them). They get 
 See [FORK.md](../../FORK.md).
 
 - **[ask-me](./ask-me/SKILL.md)**: Ask which personal skill fits. For the upstream catalog, type `/ask-matt`.
+- **[design-review](./design-review/SKILL.md)**: Critique the look of the page in view against the app's visual system. HTML report. Must see the running UI.
 - **[setup-john-skills](./setup-john-skills/SKILL.md)**: Run once per consumer repo. Defaults to Nonlinear. Research and similar notes go on Nonlinear comments, not into git. The command you type instead of `/setup-matt-pocock-skills`.
+- **[visual-prototype](./visual-prototype/SKILL.md)**: Show look-and-feel variants of the current page. Structure and interaction stay with `/prototype`.
