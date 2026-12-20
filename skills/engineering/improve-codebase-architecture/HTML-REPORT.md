@@ -37,13 +37,35 @@ The architectural review is rendered as a single self-contained HTML file in the
 
 Repo name, date, and a compact legend: solid box = module, dashed line = seam, red arrow = leakage, thick dark box = deep module. No introduction paragraph. Straight into the candidates.
 
+## Labels
+
+Give every candidate a stable id, numbered in report order:
+
+- Candidates: `ARC-1`, `ARC-2`, ...
+
+Use the same ids when you name a candidate in chat. Put the id on the candidate title, and set the card `id` to that label so `#ARC-1` jumps to it. The top recommendation names the labelled candidate.
+
+## Collapsible headers
+
+Candidates and Top recommendation are each a `<details>` whose summary is the section name. Candidates include the candidate count. Sections start open and may stay open together. Candidate cards stay visible under the open Candidates heading.
+
+```html
+<details open class="space-y-4">
+  <summary class="cursor-pointer text-lg font-serif">Candidates (2)</summary>
+  <article id="ARC-1" class="rounded-lg border border-slate-200 bg-white p-4">
+    <h3 class="font-medium">ARC-1 · Strong · Collapse the Order intake pipeline</h3>
+    ...
+  </article>
+</details>
+```
+
 ## Candidate card
 
 The diagrams carry the weight. Prose is sparse, plain, and uses the glossary terms (from the `codebase-design` skill) without ceremony.
 
 Each candidate is one `<article>`:
 
-- **Title**: short, names the deepening (e.g. "Collapse the Order intake pipeline").
+- **Title**: label, recommendation strength, and short name of the deepening (e.g. "ARC-1 · Strong · Collapse the Order intake pipeline").
 - **Badge row**: recommendation strength (`Strong` = emerald, `Worth exploring` = amber, `Speculative` = slate), plus a tag for the dependency category (`in-process`, `local-substitutable`, `ports & adapters`, `mock`).
 - **Files**: monospaced list, `font-mono text-sm`.
 - **Before / After diagram**: the centrepiece. Two columns, side by side. See patterns below.
@@ -97,11 +119,11 @@ Before: a tree of function calls rendered as nested boxes. After: the same tree 
 - Colour sparingly: one accent (emerald or indigo) plus red for leakage and amber for warnings.
 - Keep diagrams ~320px tall so before/after sits comfortably side by side without scrolling.
 - Use `text-xs uppercase tracking-wider` for module labels inside diagrams, so they read as schematic, not as UI.
-- The only scripts are the Tailwind CDN and the Mermaid ESM import. The report is otherwise static: no app code, no interactivity beyond Mermaid's own rendering.
+- Scripts: Tailwind CDN and the Mermaid ESM import. Collapse uses native `<details>`. The report is otherwise static: no app code.
 
 ## Top recommendation section
 
-One larger card. Candidate name, one sentence on why, anchor link to its card. That's it.
+One larger card inside the Top recommendation `<details>`. Labelled candidate name, one sentence on why, anchor link to its card. That's it.
 
 ## Tone
 

@@ -30,7 +30,9 @@
     "skills/engineering/research/SKILL.md": "skills/research.md",
     "skills/engineering/code-review/SKILL.md": "skills/code-review.md",
     "skills/engineering/code-review/HTML-REPORT.md": "skills/code-review-html-report.md",
-    "skills/engineering/code-review/agents/openai.yaml": "skills/code-review-openai.yaml"
+    "skills/engineering/code-review/agents/openai.yaml": "skills/code-review-openai.yaml",
+    "skills/engineering/improve-codebase-architecture/SKILL.md": "skills/improve-codebase-architecture.md",
+    "skills/engineering/improve-codebase-architecture/HTML-REPORT.md": "skills/architecture-html-report.md"
   },
   "textReplacements": [
     {
@@ -69,11 +71,6 @@
       "from": "sharpening domain terms and updating `GLOSSARY.md`/ADRs inline as decisions land.",
       "to": "sharpening domain terms as decisions land. Follow `docs/agents/domain.md` for whether those become `GLOSSARY.md`/ADR files or stay in the session (and on the tracker if that doc says so).",
       "files": ["skills/engineering/triage/SKILL.md"]
-    },
-    {
-      "from": "- **Naming a deepened module after a concept not in `GLOSSARY.md`?** Add the term to `GLOSSARY.md`. Create the file lazily if it doesn't exist.\n- **Sharpening a fuzzy term during the conversation?** Update `GLOSSARY.md` right there.",
-      "to": "- **Naming a deepened module after a concept not in `GLOSSARY.md`?** Follow `docs/agents/domain.md`: add the term to `GLOSSARY.md` only when that doc allows creating or updating it; otherwise comment the term on the tracker issue. Do not create the file just to have one.\n- **Sharpening a fuzzy term during the conversation?** Same rule: update `GLOSSARY.md` only when `docs/agents/domain.md` allows it.",
-      "files": ["skills/engineering/improve-codebase-architecture/SKILL.md"]
     }
   ],
   "managedFiles": [
@@ -91,13 +88,14 @@
     "skills/engineering/code-review/SKILL.md",
     "skills/engineering/code-review/HTML-REPORT.md",
     "skills/engineering/code-review/agents/openai.yaml",
+    "skills/engineering/improve-codebase-architecture/SKILL.md",
+    "skills/engineering/improve-codebase-architecture/HTML-REPORT.md",
     "skills/engineering/ask-matt/SKILL.md",
     "skills/engineering/to-spec/SKILL.md",
     "skills/engineering/to-tickets/SKILL.md",
     "skills/engineering/triage/SKILL.md",
     "skills/engineering/wayfinder/SKILL.md",
     "skills/engineering/implement-spec/SKILL.md",
-    "skills/engineering/domain-modeling/SKILL.md",
-    "skills/engineering/improve-codebase-architecture/SKILL.md"
+    "skills/engineering/domain-modeling/SKILL.md"
   ]
 }

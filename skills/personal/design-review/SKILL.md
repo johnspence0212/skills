@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Design Review
 
-Critique the look of the **page in view**. Survey the app's current visual system first, then judge this page against that survey on four axes. Write an HTML report. This skill reports. It does not restyle the page.
+Critique the look of the **page in view**. Survey the app's current visual system first, then judge this page against that survey on four axes. Write an HTML report. This skill reports. It does not restyle the page. After the report, it always calls `visual-prototype` so the alternative looks run on the live page.
 
 The four axes stay separate:
 
@@ -59,20 +59,24 @@ Judge the pinned page against the survey. Keep the axes separate. A page can pas
 
 Assign each critique finding a severity: **Must fix**, **Should fix**, or **Nit**. Cite the screenshot, the token or component, and the neighbouring screen when the finding is a mismatch.
 
-Done when every axis has either findings or `No findings.`, and Alternatives has at least one direction or a reason none is warranted.
+Label every finding and every alternative direction as [HTML-REPORT.md](HTML-REPORT.md) describes.
+
+Done when every axis has either labelled findings or `No findings.`, and Alternatives has at least one labelled direction or a reason none is warranted.
 
 ### 5. Write the HTML report
 
 Follow [HTML-REPORT.md](HTML-REPORT.md). Resolve the temp dir from `$TMPDIR`, falling back to `/tmp` (or `%TEMP%` on Windows), and write to `<tmpdir>/design-review-<timestamp>.html`. Open it for the user (`xdg-open <path>` on Linux, `open <path>` on macOS, `start <path>` on Windows) and tell them the absolute path.
 
-Also write a short markdown recap in chat: the page, whether to look larger, findings per axis, and the alternative directions.
+Also write a short markdown recap in chat: the page, whether to look larger, labelled findings per axis, and the labelled alternative directions.
 
 Done when the HTML file is open and the chat recap is written.
 
-### 6. Stop and offer the handoff
+### 6. Prototype the alternative looks
 
-Ask which findings or alternative directions to take further. Leave the page as it is.
+Call the Skill tool with "visual-prototype". Pass the pinned page, its route, and every labelled alternative direction from this review. Include the current look as the baseline variant.
 
-To see chosen directions on the running page, tell the user to run `/visual-prototype`. Structure and interaction questions belong to `/prototype`, not this handoff.
+If Alternatives recorded a reason none is warranted, skip the call and say so.
 
-Done when the user has the report and the next-step question.
+Structure and interaction questions belong to `/prototype`. Tell the user to type `/prototype` for those.
+
+Done when `visual-prototype` has handed over the running variants, or the skip is stated.

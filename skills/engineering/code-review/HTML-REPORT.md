@@ -57,11 +57,11 @@ Repo name, fixed point, date, a compact legend (Blocker, Should fix, Nit), and a
 
 ## Merge danger
 
-One card. **Door** is one-way or two-way. **Blast radius** is one short phrase, plus a sentence on who or what breaks if this merges.
+One card inside a `<details open>` whose summary is `Merge danger`. **Door** is one-way or two-way. **Blast radius** is one short phrase, plus a sentence on who or what breaks if this merges.
 
 ## Evidence
 
-Only when the diff is user-visible. One card: what evidence is present (screenshot, test run, before/after output), or that none was found.
+Only when the diff is user-visible. One card inside a `<details open>` whose summary is `Evidence`: what evidence is present (screenshot, test run, before/after output), or that none was found.
 
 ## Labels
 
@@ -78,7 +78,7 @@ Use the same ids in the chat markdown report. Put the id on the finding title, a
 
 ## Collapsible headers
 
-Each axis with findings is a `<details>` whose summary is the axis name and finding count. Axis sections start open and may stay open together. Findings stay visible cards under the open axis.
+Merge danger, evidence, and each axis with findings is a `<details>` whose summary is the section name. Axes include the finding count. Sections start open and may stay open together. Findings stay visible cards under the open axis.
 
 ```html
 <details open class="space-y-4">
