@@ -1,7 +1,6 @@
 ---
 name: visual-prototype
-description: Show look-and-feel variants of the current page.
-disable-model-invocation: true
+description: Show look-and-feel variants of the current page. Use when the user wants to try palette, type, spacing, density, or component-styling options on a running page, asks for visual variants, or when design-review hands off alternative directions.
 ---
 
 # Visual Prototype
@@ -14,9 +13,9 @@ If the question is layout, information hierarchy, or interaction, call the Skill
 
 ### 1. Pin the page and the directions
 
-The subject is the page the user is looking at, or the page named in a `/design-review` handoff. If neither is clear, ask.
+The subject is the page the user is looking at, or the page named in a design-review handoff. If neither is clear, ask.
 
-Take the directions from the user, or from the alternatives they picked in a design review. Default to **3 variants**. Cap at 5. One of the variants may be the current look, labelled as the baseline.
+Take the directions from the user, or from the labelled alternatives a design review just produced. Default to **3 variants**. Cap at 5. One of the variants may be the current look, labelled as the baseline.
 
 Write the plan in one line at the top of the prototype:
 

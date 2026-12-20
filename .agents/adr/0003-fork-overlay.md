@@ -42,11 +42,17 @@ Upstream `code-review` is a two-axis markdown review (Standards and Spec) and le
 
 This is a listed overlay, not an in-place edit of an unmanaged skill.
 
+## Exception: architecture review HTML
+
+Upstream `improve-codebase-architecture` writes a visual HTML report with unlabelled candidate cards. This fork uses the same collapsible labelled layout as the other HTML reports. `fork/skills/improve-codebase-architecture.md` is copied onto `skills/engineering/improve-codebase-architecture/SKILL.md`, with `HTML-REPORT.md` copied beside it. The copy keeps the explore step, deletion test, diagrams, top recommendation, and grilling loop, labels each candidate `ARC-1`, `ARC-2`, and so on, and keeps the Nonlinear glossary-write rule. After an upstream architecture change, port process and diagram diffs into the fork copies. Do not patch `ask-matt`; `/ask-me` describes the overlay.
+
+This is a listed overlay, not an in-place edit of an unmanaged skill.
+
 ## Exception: Nonlinear artifacts stay off git
 
 Upstream `research` always writes a Markdown file. Upstream `wayfinder` captures research on a throwaway `research/<name>` branch. Upstream `domain-modeling` creates `GLOSSARY.md` and ADRs lazily. This fork's default consumer tracker is Nonlinear, and those artifacts belong on the issue as comments, not in git.
 
-The policy itself lives in the personal setup seeds (`issue-tracker-nonlinear.md` **Artifacts**, `domain-nonlinear.md`), so deleting those seeds restores upstream file writes for new consumer setups. Skills that never read the tracker still have to be told: `fork/skills/research.md` is copied onto `skills/engineering/research/SKILL.md`, and small text replacements on `wayfinder`, `domain-modeling`, `triage`, and `improve-codebase-architecture` consult that Artifacts / domain doc. Those replacements no-op when the consumer tracker has no Artifacts section.
+The policy itself lives in the personal setup seeds (`issue-tracker-nonlinear.md` **Artifacts**, `domain-nonlinear.md`), so deleting those seeds restores upstream file writes for new consumer setups. Skills that never read the tracker still have to be told: `fork/skills/research.md` is copied onto `skills/engineering/research/SKILL.md`, the architecture overlay copy carries the glossary-write rule, and small text replacements on `wayfinder`, `domain-modeling`, and `triage` consult that Artifacts / domain doc. Those replacements no-op when the consumer tracker has no Artifacts section.
 
 Do not patch `ask-matt` for this. `/ask-me` states the Nonlinear default.
 
@@ -59,7 +65,7 @@ Do not patch `ask-matt` for this. `/ask-me` states the Nonlinear default.
 
 ## Invariants
 
-- Do not rename or edit upstream skills to add fork behaviour, except overlay copies and text replacements listed in `fork/config.json`. Overlay copies today: `grilling`, `research`, `code-review`.
+- Do not rename or edit upstream skills to add fork behaviour, except overlay copies and text replacements listed in `fork/config.json`. Overlay copies today: `grilling`, `research`, `code-review`, `improve-codebase-architecture`.
 - New daily-driver skills this fork owns go in `skills/personal/`, and `/ask-me` must mention them.
 - Overlay-managed files are listed once, in `fork/config.json`. Adding a new managed file is a deliberate expansion of the conflict surface.
 - After every overlay change, `node scripts/apply-fork-overlay.mjs --check` is clean.
