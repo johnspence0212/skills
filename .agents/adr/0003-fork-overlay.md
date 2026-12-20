@@ -13,7 +13,7 @@ Installers nevertheless have to read a handful of identity files (`package.json`
 Keep a **declarative overlay** in `fork/`:
 
 - `fork/config.json` is the identity (names, URLs, extra npm scripts).
-- Snippets next to it own the README banner, the install section, the CLAUDE.md fork addendum, and the install-block copy.
+- Snippets next to it own the README banner, the install section, the AGENTS.md fork addendum, and the install-block copy.
 - `skills/personal/` is the only bucket this fork adds. Upstream will never have it, so it never conflicts. `scripts/link-skills.sh` already picks it up (it skips only `deprecated/` and `misc/`).
 - `scripts/apply-fork-overlay.mjs` paints identity onto the managed files. It is idempotent. `--check` is what CI runs.
 - `scripts/sync-upstream.sh` merges `upstream/main`, and on conflict **takes upstream** on managed files, then re-runs the overlay.

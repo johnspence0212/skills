@@ -79,7 +79,7 @@
     ".claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
     "README.md",
-    "CLAUDE.md",
+    "AGENTS.md",
     ".agents/install-block.md",
     "skills/productivity/grilling/SKILL.md",
     "skills/engineering/research/SKILL.md",

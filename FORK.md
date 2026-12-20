@@ -62,7 +62,7 @@ These are the only upstream paths the overlay rewrites. They **will** conflict o
 - `.claude-plugin/plugin.json`
 - `.claude-plugin/marketplace.json`
 - `README.md`
-- `CLAUDE.md`
+- `AGENTS.md`
 - `.agents/install-block.md`
 - `skills/productivity/grilling/SKILL.md` (copied from `fork/skills/grilling.md`)
 - `skills/engineering/research/SKILL.md` (copied from `fork/skills/research.md`)

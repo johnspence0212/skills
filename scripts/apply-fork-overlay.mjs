@@ -147,7 +147,7 @@ function overlayReadme(source) {
   return next.endsWith("\n") ? next : `${next}\n`;
 }
 
-function overlayClaudeMd(source) {
+function overlayAgentsMd(source) {
   const inner = readSnippet("claude-section.md")
     .replace("<!-- FORK-SECTION-BEGIN -->", "")
     .replace("<!-- FORK-SECTION-END -->", "")
@@ -192,7 +192,7 @@ const overlays = {
   ".claude-plugin/plugin.json": overlayPluginJson,
   ".claude-plugin/marketplace.json": overlayMarketplaceJson,
   "README.md": overlayReadme,
-  "CLAUDE.md": overlayClaudeMd,
+  "AGENTS.md": overlayAgentsMd,
 };
 
 let stale = 0;
