@@ -4,6 +4,10 @@ One install story, one wording. Change it here first, then run `node scripts/app
 
 This repo is a tracked fork of [mattpocock/skills](https://github.com/mattpocock/skills). It is **not** on Claude Code's official marketplace. The primary Claude route is this repo's own marketplace. **[skills.sh](https://skills.sh/{{githubRepo}})** copies editable skill files into a project from this GitHub repo.
 
+Installing the plugin, or adding this marketplace, only affects the person who installs it. It does not install the skills for anyone else, and it does not write them into a consumer repo. Other people add `{{githubRepo}}` and install it themselves.
+
+The skills live in the agent install. Each consumer repo only keeps the setup files from `/setup-john-skills`.
+
 ## Claude Code: the plugin
 
 <canonical-block name="claude-code">
@@ -28,9 +32,17 @@ If you still have the upstream plugin installed, uninstall it first so you do no
 claude plugin uninstall {{upstream.pluginName}}@claude-plugins-official
 ```
 
+After a skill change lands on `{{githubRepo}}`, update the plugin:
+
+```bash
+claude plugin update {{pluginName}}
+```
+
+Claude treats a new plugin `version` as the update signal, so a skill change needs a version bump before plugin installs pick it up.
+
 </canonical-block>
 
-## Codex, and other agents: skills.sh
+## Codex, Cursor, Grok, and other agents: skills.sh
 
 The plugin is Claude Code only. Everywhere else, skills.sh copies editable skill files into the project. Use the whole-set form on `README.md`:
 
@@ -41,6 +53,12 @@ npx skills@latest add {{githubRepo}}
 ```
 
 Pick the skills you want, and which coding agents to install them on. **The installer lets you choose which skills to take: make sure `setup-john-skills` is one of them.** If the installer lists skills individually, also take `setup-matt-pocock-skills`: that folder is the procedure `/setup-john-skills` follows, not the command you type.
+
+After a skill change lands on `{{githubRepo}}`, refresh the copied files:
+
+```bash
+npx skills@latest update
+```
 
 </canonical-block>
 
@@ -59,6 +77,14 @@ npx skills@latest update <name>
 </canonical-block>
 
 `skills@latest` is the pinned spelling in all three.
+
+## Per consumer repo
+
+In the project you are building, not this catalog, run `/setup-john-skills` once. Do not copy the skill files into every repo. Setup writes `docs/agents/` and an `## Agent skills` block. Re-run it only when the tracker, labels, or docs layout should change.
+
+## Maintainer symlinks
+
+From this repo, `scripts/link-skills.sh` links the skills into `~/.claude/skills` and `~/.agents/skills`. A `git pull` here then updates every consumer repo on that machine. Re-run the script after adding, removing, or renaming a skill.
 
 ## The two routes are exclusive
 

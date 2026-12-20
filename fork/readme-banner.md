@@ -13,6 +13,8 @@
 > ```
 >
 > Personal: **[/ask-me](./skills/personal/ask-me/SKILL.md)**, **[/setup-john-skills](./skills/personal/setup-john-skills/SKILL.md)**. Upstream catalog: type `/ask-matt`.
+>
+> Install once on your machine, then run `/setup-john-skills` in each consumer repo. Adding this marketplace does not install the skills for anyone else. After a skill change, refresh the install: see Installation.
 
 ---
 <!-- FORK-BANNER-END -->
